@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Lectures - Human Anatomy | Atraxia Pharmanotes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Caveat&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+/* Base Styles from Index Page */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: 'Poppins', sans-serif;
+  background-color: white;
+  color: black;
+  position: relative;
+}
+
+/* RGB Side Lines - Fixed Version */
+.rgb-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.rgb-line {
+  width: 6px;
+  height: 100%;
+  opacity: 0.7;
+  animation: rgbCycle 8s linear infinite;
+  position: absolute;
+}
+
+.rgb-line.left {
+  left: 0;
+}
+
+.rgb-line.right {
+  right: 0;
+}
+
+@keyframes rgbCycle {
+  0% { background: #ff0000; }
+  25% { background: #ff8c00; }
+  50% { background: #32cd32; }
+  75% { background: #1e90ff; }
+  100% { background: #ff0000; }
+}
+
+/* Header */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+  color: black;
+  transition: transform 0.3s ease;
+}
+
+.nav-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Title Section */
+.title-block {
+  text-align: center;
+  margin: 1rem 0 2rem;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+.title-main {
+  font-size: 2rem;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.title-sub {
+  font-size: 0.9rem;
+  color: #555;
+  display: block;
+  margin-top: 0.5rem;
+}
+
+/* Search Bar */
+.search-container {
+  max-width: 500px;
+  margin: 0 auto 2rem;
+  padding: 0 1rem;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.search-box {
+  position: relative;
+  width: 100%;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.8rem 1rem 0.8rem 3rem;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #777;
+}
+
+/* Unit Buttons */
+.unit-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  padding: 0 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.unit-btn {
+  padding: 0.5rem 1.2rem;
+  border: none;
+  border-radius: 20px;
+  background: #f0f0f0;
+  color: #333;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.unit-btn:hover, .unit-btn.active {
+  background: #3b82f6;
+  color: white;
+}
+
+/* Video List */
+.video-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.video-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.video-card {
+  background: white;
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.video-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.video-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.video-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.play-btn {
+  color: #3b82f6;
+  font-size: 1.2rem;
+}
+
+/* Video Player */
+.video-player-container {
+  display: none;
+  max-width: 800px;
+  width: 95%;
+  margin: 2rem auto;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.video-player {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: black;
+}
+
+.player-controls {
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.skip-btn {
+  padding: 0.5rem 1rem;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.skip-btn:hover {
+  background: #2563eb;
+}
+
+/* Footer */
+.copyright-footer {
+  text-align: center;
+  padding: 1rem;
+  margin-top: 3rem;
+  font-size: 0.8rem;
+  color: #666;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+  }
+  
+  .title-main {
+    font-size: 1.8rem;
+  }
+  
+  .video-list {
+    grid-template-columns: 1fr;
+  }
+  
+  .rgb-line {
+    width: 3px;
+  }
+  
+  .video-player-container {
+    width: calc(100% - 2rem);
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .unit-buttons {
+    gap: 0.3rem;
+  }
+  
+  .unit-btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
+  
+  .title-main {
+    font-size: 1.5rem;
+  }
+}
+  </style>
+</head>
+<body>
+  <!-- RGB Side Lines -->
+  <div class="rgb-container">
+    <div class="rgb-line left"></div>
+    <div class="rgb-line right"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <div class="top-bar">
+    <button class="nav-btn" onclick="window.history.back()">
+      <i class="fas fa-arrow-left"></i>
+    </button>
+    <button class="nav-btn" onclick="window.location.href='index.html'">
+      <i class="fas fa-home"></i>
+    </button>
+  </div>
+
+  <!-- Title Section -->
+  <div class="title-block">
+    <div class="title-main">Human Anatomy and Physiology</div>
+    <span class="title-sub">First Year B.Pharm | Semester 1</span>
+  </div>
+
+  <!-- Search -->
+  <div class="search-container">
+    <div class="search-box">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" class="search-input" placeholder="Search topics...">
+    </div>
+  </div>
+
+  <!-- Unit Navigation -->
+  <div class="unit-buttons">
+    <button class="unit-btn">Unit 1</button>
+    <button class="unit-btn">Unit 2</button>
+    <button class="unit-btn">Unit 3</button>
+    <button class="unit-btn">Unit 4</button>
+    <button class="unit-btn">Unit 5</button>
+  </div>
+
+  <!-- Video Player (Hidden by default) -->
+  <div class="video-player-container" id="videoPlayer">
+    <video class="video-player" controls>
+      <source src="" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div class="player-controls">
+      <button class="skip-btn" onclick="skipVideo(-10)">
+        <i class="fas fa-backward"></i> 10s
+      </button>
+      <button class="skip-btn" onclick="skipVideo(10)">
+        10s <i class="fas fa-forward"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Video List -->
+  <div class="video-container">
+    <div class="video-list" id="videoList">
+      <!-- Videos will be loaded here -->
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="copyright-footer">
+    © 2024 Atraxia Pharmanotes. All rights reserved.
+  </footer>
+
+  <script>
+    // Sample video data (50+ videos)
+    const videoData = [
+      // Unit 1 Videos (10)
+      { id: 1, title: "Introduction to Human Anatomy", duration: "32:15", unit: 1, url: "videos/unit1/intro.mp4" },
+      { id: 2, title: "Basic Anatomical Terminology", duration: "28:45", unit: 1, url: "videos/unit1/terminology.mp4" },
+      { id: 3, title: "Structural Organization of Body", duration: "36:22", unit: 1, url: "videos/unit1/structure.mp4" },
+      { id: 4, title: "Homeostasis Mechanisms", duration: "25:10", unit: 1, url: "videos/unit1/homeostasis.mp4" },
+      { id: 5, title: "Body Planes and Sections", duration: "18:33", unit: 1, url: "videos/unit1/planes.mp4" },
+      { id: 6, title: "Body Cavities and Membranes", duration: "22:45", unit: 1, url: "videos/unit1/cavities.mp4" },
+      { id: 7, title: "Anatomical Position", duration: "15:20", unit: 1, url: "videos/unit1/position.mp4" },
+      { id: 8, title: "Directional Terms", duration: "19:55", unit: 1, url: "videos/unit1/directional.mp4" },
+      { id: 9, title: "Regional Terms", duration: "21:30", unit: 1, url: "videos/unit1/regional.mp4" },
+      { id: 10, title: "Medical Imaging Techniques", duration: "29:10", unit: 1, url: "videos/unit1/imaging.mp4" },
+      
+      // Unit 2 Videos (10)
+      { id: 11, title: "Skeletal System Overview", duration: "35:15", unit: 2, url: "videos/unit2/skeletal-overview.mp4" },
+      { id: 12, title: "Bone Structure and Classification", duration: "28:20", unit: 2, url: "videos/unit2/bone-structure.mp4" },
+      { id: 13, title: "Axial Skeleton: Skull", duration: "42:10", unit: 2, url: "videos/unit2/skull.mp4" },
+      { id: 14, title: "Axial Skeleton: Vertebral Column", duration: "38:45", unit: 2, url: "videos/unit2/vertebrae.mp4" },
+      { id: 15, title: "Appendicular Skeleton: Upper Limb", duration: "33:25", unit: 2, url: "videos/unit2/upper-limb.mp4" },
+      { id: 16, title: "Appendicular Skeleton: Lower Limb", duration: "31:50", unit: 2, url: "videos/unit2/lower-limb.mp4" },
+      { id: 17, title: "Joints Classification", duration: "27:15", unit: 2, url: "videos/unit2/joints.mp4" },
+      { id: 18, title: "Bone Development and Growth", duration: "24:40", unit: 2, url: "videos/unit2/bone-growth.mp4" },
+      { id: 19, title: "Bone Fractures and Repair", duration: "22:30", unit: 2, url: "videos/unit2/fractures.mp4" },
+      { id: 20, title: "Clinical Conditions of Skeletal System", duration: "26:55", unit: 2, url: "videos/unit2/skeletal-conditions.mp4" },
+      
+      // Unit 3 Videos (10)
+      { id: 21, title: "Muscular System Introduction", duration: "30:10", unit: 3, url: "videos/unit3/muscular-intro.mp4" },
+      { id: 22, title: "Muscle Tissue Types", duration: "25:45", unit: 3, url: "videos/unit3/muscle-types.mp4" },
+      { id: 23, title: "Skeletal Muscle Structure", duration: "32:20", unit: 3, url: "videos/unit3/muscle-structure.mp4" },
+      { id: 24, title: "Sliding Filament Theory", duration: "28:15", unit: 3, url: "videos/unit3/filament-theory.mp4" },
+      { id: 25, title: "Neuromuscular Junction", duration: "23:50", unit: 3, url: "videos/unit3/neuromuscular.mp4" },
+      { id: 26, title: "Muscle Contraction Physiology", duration: "35:25", unit: 3, url: "videos/unit3/contraction.mp4" },
+      { id: 27, title: "Major Skeletal Muscles", duration: "40:10", unit: 3, url: "videos/unit3/major-muscles.mp4" },
+      { id: 28, title: "Muscle Metabolism", duration: "22:45", unit: 3, url: "videos/unit3/muscle-metabolism.mp4" },
+      { id: 29, title: "Muscle Fatigue and Recovery", duration: "19:30", unit: 3, url: "videos/unit3/fatigue.mp4" },
+      { id: 30, title: "Clinical Muscle Disorders", duration: "26:15", unit: 3, url: "videos/unit3/muscle-disorders.mp4" },
+      
+      // Unit 4 Videos (10)
+      { id: 31, title: "Nervous System Overview", duration: "34:20", unit: 4, url: "videos/unit4/nervous-overview.mp4" },
+      { id: 32, title: "Neuron Structure and Function", duration: "29:45", unit: 4, url: "videos/unit4/neurons.mp4" },
+      { id: 33, title: "Neuroglia Cells", duration: "25:10", unit: 4, url: "videos/unit4/neuroglia.mp4" },
+      { id: 34, title: "Action Potential", duration: "31:55", unit: 4, url: "videos/unit4/action-potential.mp4" },
+      { id: 35, title: "Synaptic Transmission", duration: "28:30", unit: 4, url: "videos/unit4/synaptic.mp4" },
+      { id: 36, title: "Central Nervous System", duration: "37:15", unit: 4, url: "videos/unit4/cns.mp4" },
+      { id: 37, title: "Peripheral Nervous System", duration: "33:40", unit: 4, url: "videos/unit4/pns.mp4" },
+      { id: 38, title: "Autonomic Nervous System", duration: "30:25", unit: 4, url: "videos/unit4/autonomic.mp4" },
+      { id: 39, title: "Brain Anatomy", duration: "42:50", unit: 4, url: "videos/unit4/brain.mp4" },
+      { id: 40, title: "Spinal Cord Structure", duration: "35:15", unit: 4, url: "videos/unit4/spinal-cord.mp4" },
+      
+      // Unit 5 Videos (10)
+      { id: 41, title: "Cardiovascular System Introduction", duration: "32:45", unit: 5, url: "videos/unit5/cardio-intro.mp4" },
+      { id: 42, title: "Heart Anatomy", duration: "38:20", unit: 5, url: "videos/unit5/heart-anatomy.mp4" },
+      { id: 43, title: "Cardiac Cycle", duration: "34:10", unit: 5, url: "videos/unit5/cardiac-cycle.mp4" },
+      { id: 44, title: "Blood Vessels", duration: "36:55", unit: 5, url: "videos/unit5/vessels.mp4" },
+      { id: 45, title: "Blood Pressure Regulation", duration: "31:40", unit: 5, url: "videos/unit5/bp-regulation.mp4" },
+      { id: 46, title: "Blood Composition", duration: "29:25", unit: 5, url: "videos/unit5/blood-composition.mp4" },
+      { id: 47, title: "Hemostasis", duration: "26:50", unit: 5, url: "videos/unit5/hemostasis.mp4" },
+      { id: 48, title: "Blood Groups", duration: "24:15", unit: 5, url: "videos/unit5/blood-groups.mp4" },
+      { id: 49, title: "Cardiovascular Disorders", duration: "39:30", unit: 5, url: "videos/unit5/cardio-disorders.mp4" },
+      { id: 50, title: "Lymphatic System", duration: "33:45", unit: 5, url: "videos/unit5/lymphatic.mp4" }
+    ];
+
+    // DOM Elements
+    const videoListElement = document.getElementById('videoList');
+    const videoPlayerContainer = document.getElementById('videoPlayer');
+    const videoPlayerElement = videoPlayerContainer.querySelector('.video-player');
+    const unitButtons = document.querySelectorAll('.unit-btn');
+    const searchInput = document.querySelector('.search-input');
+
+    // Initialize the page
+    function initPage() {
+      renderVideoList(videoData);
+      setupEventListeners();
+    }
+
+    // Render video list
+    function renderVideoList(videos) {
+      videoListElement.innerHTML = '';
+      
+      videos.forEach(video => {
+        const videoCard = document.createElement('div');
+        videoCard.className = 'video-card';
+        videoCard.dataset.videoId = video.id;
+        videoCard.innerHTML = `
+          <div class="video-title">${video.title}</div>
+          <div class="video-meta">
+            <span class="duration">${video.duration}</span>
+            <i class="fas fa-play-circle play-btn"></i>
+          </div>
+        `;
+        
+        videoListElement.appendChild(videoCard);
+      });
+    }
+
+    // Setup event listeners
+    function setupEventListeners() {
+      // Video card clicks
+      document.querySelectorAll('.video-card').forEach(card => {
+        card.addEventListener('click', function() {
+          const videoId = this.dataset.videoId;
+          const video = videoData.find(v => v.id == videoId);
+          
+          if (video) {
+            videoPlayerElement.src = video.url;
+            videoPlayerContainer.style.display = 'block';
+            videoPlayerElement.play();
+            
+            // Scroll to player
+            videoPlayerContainer.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+      
+      // Unit filter buttons
+      unitButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          unitButtons.forEach(btn => btn.classList.remove('active'));
+          this.classList.add('active');
+          
+          const unit = this.textContent;
+          let filteredVideos = videoData;
+          
+          if (unit !== 'All Videos') {
+            const unitNum = parseInt(unit.split(' ')[1]);
+            filteredVideos = videoData.filter(video => video.unit === unitNum);
+          }
+          
+          renderVideoList(filteredVideos);
+        });
+      });
+      
+      // Search functionality
+      searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        
+        if (searchTerm.length < 2) {
+          const activeFilter = document.querySelector('.unit-btn.active').textContent;
+          if (activeFilter === 'All Videos') {
+            renderVideoList(videoData);
+          } else {
+            const unitNum = parseInt(activeFilter.split(' ')[1]);
+            renderVideoList(videoData.filter(v => v.unit === unitNum));
+          }
+          return;
+        }
+        
+        const filteredVideos = videoData.filter(video => 
+          video.title.toLowerCase().includes(searchTerm)
+        );
+        
+        renderVideoList(filteredVideos);
+      });
+    }
+
+    // Skip video function
+    function skipVideo(seconds) {
+      videoPlayerElement.currentTime += seconds;
+    }
+
+    // Initialize the page
+    window.addEventListener('DOMContentLoaded', initPage);
+  </script>
+</body>
+</html>

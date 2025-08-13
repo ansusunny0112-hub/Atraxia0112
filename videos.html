@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecture Videos | Atraxia Pharmanotes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Caveat&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    /* Base Styles */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: white;
+      color: black;
+      overflow-x: hidden;
+      min-height: 100vh;
+      padding-bottom: 30px;
+    }
+
+    /* RGB Side Lines */
+    .rgb-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .rgb-line {
+      width: 6px;
+      height: 100%;
+      opacity: 0.7;
+      animation: rgbCycle 8s linear infinite;
+    }
+    @keyframes rgbCycle {
+      0% { background: #ff0000; }
+      25% { background: #ff8c00; }
+      50% { background: #32cd32; }
+      75% { background: #1e90ff; }
+      100% { background: #ff0000; }
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: flex-end;
+      padding: 0.9rem;
+      position: relative;
+      z-index: 2;
+    }
+    .home-btn {
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: black;
+      padding: 5px;
+      z-index: 11;
+      transition: transform 0.3s ease;
+    }
+    .home-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* Title Section */
+    .title-block {
+      text-align: center;
+      margin-top: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .title-main {
+      font-size: 2.5rem;
+      font-weight: bold;
+      line-height: 1;
+    }
+    .title-sub {
+      font-size: 0.9rem;
+      display: block;
+      margin-top: -5px;
+      letter-spacing: 3px;
+    }
+
+    /* Handwritten Intro */
+    .intro {
+      text-align: center;
+      margin: 1rem auto 2rem;
+      padding: 0 2rem;
+      font-family: 'Caveat', cursive;
+      font-size: 1.4rem;
+      color: black;
+      max-width: 600px;
+      animation: fadeIn 1s ease-out;
+    }
+
+    /* Notes Container */
+    .notes-container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Year Accordion */
+    .year-accordion {
+      margin-bottom: 2rem;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+    }
+    .year-header {
+      background: black;
+      color: white;
+      padding: 1.2rem 1.5rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+    .year-header:hover {
+      background: #333;
+    }
+    .year-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .year-toggle {
+      transition: transform 0.3s ease;
+    }
+    .year-header.active .year-toggle {
+      transform: rotate(180deg);
+    }
+
+    /* Semester Grid */
+    .semester-grid {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      padding: 1.5rem;
+    }
+    .year-header.active + .semester-grid {
+      display: grid;
+    }
+
+    /* Semester Card */
+    .semester-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .semester-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    }
+    .semester-name {
+      background: black;
+      color: white;
+      padding: 1rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    /* Subject List */
+    .subject-list {
+      padding: 1.5rem;
+      margin: 0;
+    }
+    .subject-item {
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px dashed #eee;
+    }
+    .subject-link {
+      display: block;
+      color: black;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      padding: 0.5rem;
+      border-radius: 5px;
+    }
+    .subject-link:hover {
+      background: rgba(0,0,0,0.05);
+      transform: translateX(5px);
+    }
+    .subject-link i {
+      margin-right: 10px;
+      color: #ff0000; /* Red for videos */
+    }
+
+    /* Footer */
+    .copyright-footer {
+      position: fixed;
+      bottom: 0;
+      left: 6px;
+      right: 6px;
+      text-align: center;
+      padding: 8px 0;
+      background: white;
+      z-index: 1;
+      font-size: 0.7rem;
+      opacity: 0.8;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      .title-main { font-size: 2rem; }
+      .title-sub { font-size: 0.8rem; }
+      .intro { font-size: 1.2rem; }
+      
+      .semester-grid {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+      }
+      
+      .year-header {
+        padding: 1rem;
+      }
+      
+      .year-title {
+        font-size: 1.1rem;
+      }
+      
+      .subject-link {
+        font-size: 0.9rem;
+      }
+      
+      .rgb-line {
+        width: 4px;
+      }
+      
+      .copyright-footer {
+        left: 4px;
+        right: 4px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .title-main { font-size: 1.8rem; }
+      .semester-name {
+        font-size: 1rem;
+        padding: 0.8rem;
+      }
+      .intro { font-size: 1.1rem; padding: 0 1rem; }
+    }
+    /* ===== Override Styles for Slimmer Headers ===== */
+.year-header {
+  padding: 0.5rem 1rem !important;       /* Slimmer padding (overrides existing) */
+  min-height: unset !important;          /* Removes fixed height if any */
+}
+
+.year-title {
+  font-size: 0.9rem !important;          /* Smaller text */
+  margin: 0 !important;
+}
+
+.year-toggle {
+  font-size: 0.8rem !important;          /* Smaller chevron */
+}
+
+.year-accordion {
+  margin-bottom: 1rem !important;        /* Tighter spacing between years */
+}
+
+.semester-grid {
+  padding: 1rem !important;              /* Slimmer inner grid */
+}
+  </style>
+</head>
+<body>
+  <!-- RGB Side Lines -->
+  <div class="rgb-container">
+    <div class="rgb-line left"></div>
+    <div class="rgb-line right"></div>
+  </div>
+
+  <!-- Header with Home Button -->
+  <header>
+    <button class="home-btn" onclick="window.location.href='index.html'">
+      <i class="fas fa-home"></i>
+    </button>
+  </header>
+
+  <!-- Title Section -->
+  <section class="title-block">
+    <div class="title-main">
+      Lecture Videos
+    </div>
+  </section>
+
+  <!-- Handwritten Intro -->
+  <section class="intro">
+    Let us know whether you liked our lectures by sending any feedback
+  </section>
+
+  <!-- Videos Container -->
+  <main class="notes-container">
+    <!-- Year 1 -->
+    <div class="year-accordion">
+      <div class="year-header">
+        <h3 class="year-title">First Year B.Pharm</h3>
+        <i class="fas fa-chevron-down year-toggle"></i>
+      </div>
+      
+      <div class="semester-grid">
+        <!-- Semester 1 -->
+        <div class="semester-card">
+          <div class="semester-name">Semester 1</div>
+          <ul class="subject-list">
+            <li class="subject-item">
+              <a href="human-anatomy-1-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Human Anatomy and Physiology - I
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="pharma-analysis-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Pharmaceutical Analysis
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="pharmaceutics-1-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Pharmaceutics - I
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="inorganic-chem-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Pharmaceuticals Inorganic Chemistry
+              </a>
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Semester 2 -->
+        <div class="semester-card">
+          <div class="semester-name">Semester 2</div>
+          <ul class="subject-list">
+            <li class="subject-item">
+              <a href="human-anatomy-2-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Human Anatomy and Physiology - II
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="organic-chem-1-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Pharmaceutical Organic Chemistry
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="biochemistry-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Biochemistry
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="pathophysiology-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Pathophysiology
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Year 2 -->
+    <div class="year-accordion">
+      <div class="year-header">
+        <h3 class="year-title">Second Year B.Pharm</h3>
+        <i class="fas fa-chevron-down year-toggle"></i>
+      </div>
+      
+      <div class="semester-grid">
+        <!-- Semester 3 -->
+        <div class="semester-card">
+          <div class="semester-name">Semester 3</div>
+          <ul class="subject-list">
+            <li class="subject-item">
+              <a href="organic-chem-2-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Pharmaceutical Organic Chemistry - II
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="physical-pharma-1-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Physical Pharmaceutics - I
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="microbiology-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Pharmaceutical Microbiology
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="engineering-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Pharmaceutical Engineering
+              </a>
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Semester 4 -->
+        <div class="semester-card">
+          <div class="semester-name">Semester 4</div>
+          <ul class="subject-list">
+            <li class="subject-item">
+              <a href="organic-chem-3-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Pharmaceutical Organic Chemistry - III
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="medicinal-chem-1-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Medicinal Chemistry - I
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="physical-pharma-2-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Physical Pharmaceutics - II
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="pharmacology-1-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Pharmacology
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="pharmacognosy-1-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Pharmacognosy and Phytochemistry
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Year 3 -->
+    <div class="year-accordion">
+      <div class="year-header">
+        <h3 class="year-title">Third Year B.Pharm</h3>
+        <i class="fas fa-chevron-down year-toggle"></i>
+      </div>
+      
+      <div class="semester-grid">
+        <!-- Semester 5 -->
+        <div class="semester-card">
+          <div class="semester-name">Semester 5</div>
+          <ul class="subject-list">
+            <li class="subject-item">
+              <a href="medicinal-chem-2-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Medicinal Chemistry - II
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="formulative-pharma-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Formulative Pharmacy
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="pharmacology-2-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Pharmacology - II
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="pharmacognosy-2-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Pharmacognosy and Phytochemistry - II
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="jurisprudence-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Pharmaceutical Jurisprudence
+              </a>
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Semester 6 -->
+        <div class="semester-card">
+          <div class="semester-name">Semester 6</div>
+          <ul class="subject-list">
+            <li class="subject-item">
+              <a href="medicinal-chem-3-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Medicinal Chemistry - III
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="pharmacology-3-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Pharmacology - III
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="herbal-tech-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Herbal Drug Technology
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="biopharmaceutics-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Biopharmaceutics and Pharmacokinetics
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="biotechnology-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Pharmaceutical Biotechnology
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="quality-assurance-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Quality Assurance
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Year 4 -->
+    <div class="year-accordion">
+      <div class="year-header">
+        <h3 class="year-title">Fourth Year B.Pharm</h3>
+        <i class="fas fa-chevron-down year-toggle"></i>
+      </div>
+      
+      <div class="semester-grid">
+        <!-- Semester 7 -->
+        <div class="semester-card">
+          <div class="semester-name">Semester 7</div>
+          <ul class="subject-list">
+            <li class="subject-item">
+              <a href="instrumental-analysis-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Instrumental Methods of Analysis
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="industrial-pharma-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Industrial Pharmacy
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="pharmacy-practice-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Pharmacy Practice
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="novel-drugs-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Novel Drug Delivery System
+              </a>
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Semester 8 -->
+        <div class="semester-card">
+          <div class="semester-name">Semester 8</div>
+          <ul class="subject-list">
+            <li class="subject-item">
+              <a href="biostatistics-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Biostatistics and Research Methodology
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="social-pharmacy-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Social and Preventative Pharmacy
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="pharma-marketing-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Pharmaceutical Marketing
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="regulatory-science-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Pharmaceutical Regulatory Science
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="pharmacovigilance-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Pharmacovigilance
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="quality-herbs-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Quality Control and Standardization of Herbs
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="drug-designing-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Computer Aided Drug Designing
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="molecular-bio-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Cell and Molecular Biology
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="cosmetic-science-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Cosmetic Science
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="experimental-pharma-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Experimental Pharmacology
+              </a>
+            </li>
+            <li class="subject-item">
+              <a href="instrumentation-tech-videos.html" class="subject-link">
+                <i class="fas fa-play-circle"></i> Advanced Instrumentation Techniques
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="copyright-footer">
+    © 2024 Atraxia Pharmanotes. All rights reserved.
+  </footer>
+
+  <script>
+    // Accordion functionality
+    document.querySelectorAll('.year-header').forEach(header => {
+      header.addEventListener('click', () => {
+        header.classList.toggle('active');
+      });
+    });
+
+    // Open first year by default
+  </script>
+</body>
+</html>

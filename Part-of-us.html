@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be a Part of Us | Atraxia Pharmanotes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Caveat&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    /* Base Styles */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: white;
+      color: black;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* RGB Side Lines - Full Height */
+    .rgb-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .rgb-line {
+      width: 6px;
+      height: 100%;
+      opacity: 0.7;
+      animation: rgbCycle 8s linear infinite;
+    }
+    @keyframes rgbCycle {
+      0% { background: #ff0000; }
+      25% { background: #ff8c00; }
+      50% { background: #32cd32; }
+      75% { background: #1e90ff; }
+      100% { background: #ff0000; }
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: flex-end;
+      padding: 1rem;
+      position: relative;
+      z-index: 2;
+    }
+    .home-btn {
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: black;
+      padding: 5px;
+      z-index: 11;
+      transition: transform 0.3s ease;
+    }
+    .home-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* Main Content */
+    .part-of-us-container {
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 0 1.5rem 80px; /* Extra padding for footer */
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .title-block {
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .title-main {
+      font-size: 2.5rem;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    /* Intro Text */
+    .intro {
+      font-family: 'Caveat', cursive;
+      font-size: 1.4rem;
+      margin: 1rem 0 2rem;
+      line-height: 1.6;
+    }
+
+    /* WhatsApp CTA */
+    .whatsapp-cta {
+      background: black;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      display: inline-block;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      margin: 2rem 0;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .whatsapp-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+    .whatsapp-icon {
+      margin-right: 8px;
+      color: #25D366;
+    }
+
+    /* Plain Guidelines with Icons */
+    .guidelines {
+      text-align: left;
+      margin: 0 auto;
+      max-width: 400px;
+      padding: 0 1rem;
+    }
+    .guidelines h3 {
+      text-align: center;
+      margin: 2rem 0 1rem;
+      position: relative;
+    }
+    .guidelines h3:after {
+      content: "";
+      display: block;
+      width: 50px;
+      height: 2px;
+      background: black;
+      margin: 0.5rem auto 0;
+    }
+    .guidelines ul {
+      list-style: none;
+      padding: 0;
+    }
+    .guidelines li {
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: flex-start;
+    }
+    .guidelines li i {
+      color: #1e90ff; /* RGB blue */
+      margin-right: 10px;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .copyright-footer {
+      position: fixed;
+      bottom: 0;
+      left: 6px;
+      right: 6px;
+      text-align: center;
+      padding: 8px 0;
+      background: white;
+      z-index: 1;
+      font-size: 0.7rem;
+      opacity: 0.8;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 600px) {
+      .title-main { font-size: 2rem; }
+      .intro { font-size: 1.2rem; }
+      .whatsapp-cta { padding: 0.8rem 1.2rem; }
+      .rgb-line { width: 4px; }
+      .copyright-footer {
+        left: 4px;
+        right: 4px;
+      }
+    }
+    @media (max-width: 600px) {
+  .guidelines {
+    font-size: 0.85rem; /* Even smaller on mobile */
+  }
+  .guidelines li i {
+    font-size: 0.75rem;
+  }
+}
+    /* Guidelines with smaller text */
+.guidelines {
+  font-size: 0.9rem; /* Reduced from default 1rem */
+}
+.guidelines li i {
+  font-size: 0.8rem; /* Smaller icons */
+  margin-leftt: 8px; /* Adjusted spacing */
+  margin-top: 2px; /* Better icon alignment */
+}
+.guidelines h3 {
+  font-size: 1rem; /* Slightly larger than items */
+}
+/* ===== ANIMATIONS ===== */
+/* Fade-in animation definition */
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(10px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+/* Apply animations to elements */
+.title-block {
+  animation: fadeIn 0.8s ease-out;
+}
+
+.intro {
+  animation: fadeIn 1s ease-out 0.2s both; /* 0.2s delay */
+}
+
+.whatsapp-cta {
+  animation: fadeIn 1s ease-out 0.4s both; /* 0.4s delay */
+}
+
+.guidelines h3 {
+  animation: fadeIn 0.6s ease-out 0.3s both;
+}
+
+/* Animate list items one by one */
+.guidelines li {
+  opacity: 0;
+  animation: fadeIn 0.5s ease-out forwards;
+}
+.guidelines li:nth-child(1) { animation-delay: 0.4s; }
+.guidelines li:nth-child(2) { animation-delay: 0.5s; }
+.guidelines li:nth-child(3) { animation-delay: 0.6s; }
+.guidelines li:nth-child(4) { animation-delay: 0.7s; }
+.guidelines li:nth-child(5) { animation-delay: 0.8s; }
+  </style>
+</head>
+<body>
+  <!-- RGB Side Lines - Full Height -->
+  <div class="rgb-container">
+    <div class="rgb-line left"></div>
+    <div class="rgb-line right"></div>
+  </div>
+
+  <!-- Header with Home Button -->
+  <header>
+    <button class="home-btn" onclick="window.location.href='index.html'">
+      <i class="fas fa-home"></i>
+    </button>
+  </header>
+
+  <!-- Main Content -->
+  <main class="part-of-us-container">
+    <section class="title-block">
+      <div class="title-main">Be a Part of Us</div>
+    </section>
+    
+    <section class="intro">
+      Have a hobby of writing! Send your notes of the pharmacy subject if you deem it worthy...
+    </section>
+    
+    <a href="#" class="whatsapp-cta">
+      <i class="fab fa-whatsapp whatsapp-icon"></i> 
+      Send Notes via WhatsApp
+    </a>
+    
+    <div class="guidelines">
+      <h3>Submission Guidelines</h3>
+      <ul>
+        <li><i class="fas fa-file-pdf"></i> PDF format preferred (max 25MB)</li>
+        <li><i class="fas fa-tag"></i> Clearly mention subject & semester</li>
+        <li><i class="fas fa-user-edit"></i> Include your name if you want credit</li>
+        <li><i class="fas fa-sort-alpha-down"></i> Ensure notes are legible and organized</li>
+        <li><i class="fas fa-ban"></i> No copyrighted material</li>
+      </ul>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="copyright-footer">
+    © 2024 Atraxia Pharmanotes. All rights reserved.
+  </footer>
+
+  <script>
+    // WhatsApp number placeholder (replace with your number)
+    document.querySelector('.whatsapp-cta').addEventListener('click', function(e) {
+      e.preventDefault();
+      const number = "91XXXXXXXXXX"; // Replace with your number
+      const message = "Hi Atraxia! I'd like to share my pharmacy notes:\n\n- Subject: \n- Semester: \n- My Name: ";
+      window.open(`https://wa.me/${number}?text=${encodeURIComponent(message)}`, '_blank');
+    });
+  </script>
+</body>
+</html>
